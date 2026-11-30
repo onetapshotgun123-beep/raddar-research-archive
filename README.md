@@ -7,12 +7,22 @@ Private research and previous-generation archive for **Raddar**, a client-side F
 ## Contents
 
 - [Research notes](RESEARCH.md)
-- [Previous-generation changelog](CHANGELOG.md)
-- [Raddar 1.4.4 binary](releases/raddar-1.4.4.jar)
-- [Raddar 1.4.4 source archive](releases/raddar-1.4.4-sources.jar)
+- [Complete changelog](CHANGELOG.md)
+- [GitHub Releases](https://github.com/onetapshotgun123-beep/raddar-research-archive/releases)
 - [Release checksums](releases/CHECKSUMS.sha256)
 
-## Previous generation: 1.4.4
+## Released versions
+
+| Version | Artifact | Highlights |
+|---|---|---|
+| 1.5.1 | [JAR](releases/raddar-1.5.1.jar) · [sources](releases/raddar-1.5.1-sources.jar) | Online-learned velocity model, adaptive ensemble, visible uncertainty |
+| 1.5.0 | [JAR](releases/raddar-1.5.0.jar) · [sources](releases/raddar-1.5.0-sources.jar) | 24-particle ensemble, motion states, staggered terrain prediction |
+| 1.4.4 | [JAR](releases/raddar-1.4.4.jar) · [sources](releases/raddar-1.4.4-sources.jar) | Bold boxes and camera-centered player-only tracers |
+| 1.4.3 | [JAR](releases/raddar-1.4.3.jar) | Server-synced coordinate correction |
+| 1.4.2 | [JAR](releases/raddar-1.4.2.jar) | Entity-backed nameplates with health and ping |
+| 1.4.1 | [JAR](releases/raddar-1.4.1.jar) | Customizable HUD, circular radar, trails, indicators, alerts, blacklist |
+
+## Previous-generation baseline: 1.4.4
 
 Raddar 1.4.4 was the last generation before the adaptive particle and online-learning prediction upgrades. It includes:
 

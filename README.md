@@ -15,6 +15,7 @@ Private research and previous-generation archive for **Raddar**, a client-side F
 
 | Version | Artifact | Highlights |
 |---|---|---|
+| 1.6.0 | [JAR](releases/raddar-1.6.0.jar) · [sources](releases/raddar-1.6.0-sources.jar) | Bounded loaded-terrain routes, obstacle-aware ensemble, route visuals, optional Xaero waypoints |
 | 1.5.1 | [JAR](releases/raddar-1.5.1.jar) · [sources](releases/raddar-1.5.1-sources.jar) | Online-learned velocity model, adaptive ensemble, visible uncertainty |
 | 1.5.0 | [JAR](releases/raddar-1.5.0.jar) · [sources](releases/raddar-1.5.0-sources.jar) | 24-particle ensemble, motion states, staggered terrain prediction |
 | 1.4.4 | [JAR](releases/raddar-1.4.4.jar) · [sources](releases/raddar-1.4.4-sources.jar) | Bold boxes and camera-centered player-only tracers |
@@ -63,7 +64,7 @@ Raddar only uses data the client normally receives. It does not add packet explo
 
 ## Current generation
 
-The current generation is **1.5.1**, which adds an adaptive particle ensemble and a per-player online-learning velocity model. This repository intentionally archives the previous **1.4.4** generation.
+The current generation is **1.6.0**, which adds bounded route prediction through client-loaded terrain around obstacles while preserving the adaptive particle ensemble and online-learning velocity model. Its optional Xaero integration publishes Minimap waypoints that World Map can also display; Xaero Minimap 26.2 or newer and its required library are only needed for that feature. This repository intentionally archives the previous **1.4.4** generation alongside every later release.
 
 ## References
 

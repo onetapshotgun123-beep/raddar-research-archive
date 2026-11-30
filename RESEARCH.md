@@ -67,7 +67,15 @@ The next generation added 24 position/velocity particles per player, Gaussian ob
 
 ### 1.5.1: online-learned velocity model
 
-The current generation adds a small recursive least-squares model per player. It learns velocity persistence, braking, and turning from normal observed updates, then feeds short-term corrections into the particle ensemble. Model trust decreases with forecast age, and uncertainty increases when training data is sparse or recent error is high.
+Version 1.5.1 added a small recursive least-squares model per player. It learns velocity persistence, braking, and turning from normal observed updates, then feeds short-term corrections into the particle ensemble. Model trust decreases with forecast age, and uncertainty increases when training data is sparse or recent error is high.
+
+### 1.6.0: loaded-terrain route layer
+
+The current generation adds a bounded A* route search over chunks already loaded by the client. It finds walkable alternatives around walls, fences, stairs, slabs, bridges, and short drops. Only hand-openable doors and fence gates that are already open are traversable; the mod never changes their state. Surface heights are preserved, diagonal and vertical transitions are clearance-checked, searches have hard node/sample budgets, and cached routes are revalidated. Horizontal prediction travel excludes the length of vertical jump/drop segments. Particles are blended toward the route while retaining spread and confidence penalties, and extrapolation stops at the validated endpoint. Route lines appear in the world and radar. If the target is unloaded or no safe route is found, Raddar keeps the previous terrain-aware estimate and raises uncertainty.
+
+### Optional Xaero integration
+
+Xaero's World Map has no stable public API for explored terrain, dimensions, or external rendering. Raddar does not access its private terrain state, mutate private fields, or inject Mixins. Instead, version 1.6.0 uses Xaero Minimap's third-party waypoint manager, which can also supply waypoints to World Map. The bridge publishes at most 64 non-blacklisted live or estimated targets, updates them once per second only when needed, and clears them on disable, world exit, or context changes. It uses client-thread-only reflection, version-checks Minimap 26.2 or newer, and disables itself cleanly if an API mismatch occurs. The reflection chain and startup integration were tested with Minimap 26.6.2 and World Map 1.47.2 on Minecraft 1.21.11. This API has no published stability guarantee, so future Xaero versions may require a bridge update.
 
 ## NoCom ideas considered
 
@@ -99,4 +107,7 @@ No client-only predictor can guarantee a missing player’s future position. Sud
 - Minecraft client startup smoke tests.
 - Archive integrity and metadata checks.
 - Synthetic constant, turning, and stop/start movement tests for the online model.
+- Route geometry smoke tests for length, nearest points, tangents, endpoint clamping, and fractional heights.
+- Horizontal-distance route tests confirming that vertical transitions do not consume travel distance.
+- Xaero-enabled startup test with Minimap 26.6.2 and World Map 1.47.2; the bridge connected without a Raddar exception.
 - SHA-256 checksums for archived releases.

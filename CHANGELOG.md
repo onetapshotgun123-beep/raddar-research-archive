@@ -1,6 +1,18 @@
 # Raddar Changelog
 
-This archive contains every available release from **1.4.1** through **1.5.1**.
+This archive contains every available release from **1.4.1** through **1.6.0**.
+
+## 1.6.0
+
+- Adds bounded A* route prediction over client-loaded chunks.
+- Routes around walls, fences, open wooden doors, open fence gates, stairs, slabs, bridges, and short drops.
+- Traverses only hand-openable doors and fence gates that are already open, without changing the world.
+- Caches routes and caps route searches to avoid frame spikes.
+- Revalidates cached routes, preserves fractional surface heights, and stops extrapolation at the validated endpoint.
+- Blends routed movement into the existing learned particle ensemble.
+- Shows route lines in the world and circular radar, plus a `ROUTE` HUD marker.
+- Adds optional, fail-soft Xaero Minimap waypoints for live players and estimates; World Map can display them.
+- Adds F6 toggles for terrain routes and Xaero waypoints and keeps uncertainty when a route is unavailable.
 
 ## 1.5.1
 
@@ -53,4 +65,4 @@ This archive contains every available release from **1.4.1** through **1.5.1**.
 
 ## Archived files
 
-All release JARs are in `releases/`. Source archives are included for 1.4.4, 1.5.0, and 1.5.1. SHA-256 hashes are in `releases/CHECKSUMS.sha256`.
+All release JARs are in `releases/`. Source archives are included for 1.4.4, 1.5.0, 1.5.1, and 1.6.0. SHA-256 hashes are in `releases/CHECKSUMS.sha256`.

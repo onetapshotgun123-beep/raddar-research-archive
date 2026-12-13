@@ -1,6 +1,6 @@
 # Raddar Research Archive
 
-
+>This mod is made by Ai you can fork this and make yours better this is only a concept
 
 ## Contents
 

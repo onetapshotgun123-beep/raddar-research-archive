@@ -1,8 +1,6 @@
 # Raddar Research Archive
 
-Private research and previous-generation archive for **Raddar**, a client-side Fabric radar mod for Minecraft 1.21.11.
 
-> **Private access:** this repository is private. Only the owner and explicitly invited collaborators can open it. Sharing the URL alone does not grant access.
 
 ## Contents
 
